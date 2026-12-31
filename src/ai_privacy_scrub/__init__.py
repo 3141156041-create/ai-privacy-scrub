@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-fe227731-205cfa72
 """ai-privacy-scrub: scrub personal data before pasting text into an AI.
 
 Placeholder mode + restore is the core workflow: send ``[手机号1]`` to the

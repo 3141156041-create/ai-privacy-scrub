@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-fe227731-205cfa72
 """Clean minimal desktop window: one-click privacy scrubbing.
 
 Zero dependencies. Serves the single-file page on 127.0.0.1 and opens it

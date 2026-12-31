@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-fe227731-205cfa72
 """ai-privacy-scrub · 隐私脱敏 图形界面：双击 exe 打开窗口；带参数运行时仍走命令行（见 pack_entry.py）。"""
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-fe227731-205cfa72
 """10-language UI strings: zh en ja ko es fr de pt ru ar.
 
 Zero-dependency. ``t(lang, key)`` falls back lang -> en -> zh -> key itself,

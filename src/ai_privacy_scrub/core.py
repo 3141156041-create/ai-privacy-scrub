@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-fe227731-205cfa72
 """Core detectors + scrub/restore. Pure stdlib, offline, zero dependencies.
 
 Design notes
