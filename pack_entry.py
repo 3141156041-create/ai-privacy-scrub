@@ -26,9 +26,32 @@ def _attach_console():
 
 def main():
     args = sys.argv[1:]
-    if not args or args == ["--gui"]:
+    if args == ["--self-test"]:
+        from ai_privacy_scrub.webui import self_test
+        return self_test()
+    if args == ["--tk"]:
         from ai_privacy_scrub.gui import main as gui_main
         return gui_main()
+    if not args or args == ["--gui"]:
+        # Clean minimal window (web UI in an app-mode window); no crash:
+        # windowed exes may have stdout/stderr = None.
+        for name in ("stdout", "stderr", "stdin"):
+            if getattr(sys, name) is None:
+                setattr(sys, name, open(os.devnull, "w" if name != "stdin" else "r"))
+        try:
+            from ai_privacy_scrub.webui import main as web_main
+            return web_main()
+        except Exception:
+            import traceback
+            try:
+                log = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])),
+                                   "ai_privacy_scrub.log")
+                with open(log, "a", encoding="utf-8") as f:
+                    f.write(traceback.format_exc())
+            except Exception:
+                pass
+            from ai_privacy_scrub.gui import main as gui_main
+            return gui_main()
     _attach_console()
     from ai_privacy_scrub.cli import main as cli_main
     return cli_main(args)

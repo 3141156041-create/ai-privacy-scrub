@@ -15,12 +15,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
+from . import __version__, updates
 from .core import CATEGORIES, MODES, format_report, restore, scrub
 from .i18n import LANGS, detect_lang, normalize_lang, t
-
-__version__ = "0.1.0"
 
 DEMO = (
     "合同：甲方：王小明，手机13812345678，邮箱wangxm@example.cn，"
@@ -99,6 +99,39 @@ def build_restore_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _run_update(argv):
+    """Check GitHub Releases for a newer version; --download fetches it."""
+    import argparse as _ap
+    parser = _ap.ArgumentParser(prog="ai-privacy-scrub update",
+                                description="Check for a newer version")
+    parser.add_argument("--download", action="store_true",
+                        help="download the new version into Downloads")
+    parser.add_argument("--lang", default=None)
+    args = parser.parse_args(argv)
+    zh = str(args.lang or "").lower().startswith("zh")
+    info = updates.check_software_update()
+    if info["error"]:
+        print(("检查更新失败（离线不影响使用）: " if zh else
+               "Update check failed (offline is fine): ") + info["error"])
+        return 1
+    if not info["update"]:
+        print((f"已是最新版 {info['current']}" if zh else
+               f"Already up to date ({info['current']})"))
+        return 0
+    print((f"有新版 {info['latest']}（当前 {info['current']}）: {info['url']}"
+           if zh else
+           f"New version {info['latest']} (current {info['current']}): "
+           f"{info['url']}"))
+    if args.download:
+        if not info["asset"]:
+            print("no downloadable asset for this system")
+            return 1
+        path = updates.download_update(info["asset"])
+        updates.open_path(os.path.dirname(path))
+        print(("已下载到: " if zh else "Downloaded to: ") + path)
+    return 0
+
+
 def _split(value: str | None) -> list[str] | None:
     if not value:
         return None
@@ -132,6 +165,8 @@ def _run_restore(argv: list[str]) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "update":
+        return _run_update(argv[1:])
     if argv and argv[0] == "restore":
         return _run_restore(argv[1:])
     args = build_parser().parse_args(argv)

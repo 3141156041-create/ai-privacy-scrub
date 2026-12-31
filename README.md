@@ -69,6 +69,10 @@ print(restored)           # 已回拨 13812345678
 - **[memory-vault](https://github.com/3141156041-create/memory-vault)**: keep the mapping file in your local vault next to the scrubbed notes.
 - **[ai-wallet-guard](https://github.com/3141156041-create/ai-wallet-guard)**: wallet addresses + keys deserve the same treatment before asking an AI about a transaction.
 
+## Window app & updates (v0.2.0)
+
+Double-clicking the downloaded binary (or running with no arguments) opens a clean minimal window: **Paste in one click** reads the clipboard (only when you click), sensitive data is **auto-detected with per-kind counts** as you type, then **Scrub in one click** (mask / placeholders / fake data) and **Copy result** in one click. A sample is built in for a one-click try, and the Restore page swaps placeholders back locally. Everything runs on this computer; originals are never uploaded. The window checks GitHub Releases for a newer version and can download it in one click (offline never blocks scrubbing); the sidebar also has a manual check. CLI equivalents: `ai-privacy-scrub update [--download]`, `--tk` for the classic window, `--self-test` for a headless smoke test. 10 UI languages including Arabic (RTL), dark mode follows the system.
+
 ## Limits
 
 Rule-based detection can miss things: names without context ("小明说…"), addresses without road/number, novel secret formats. It can also occasionally over-redact. Always eyeball the scrubbed text before sending — the report tells you what was caught, not what was missed.
