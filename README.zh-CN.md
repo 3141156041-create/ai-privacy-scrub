@@ -2,6 +2,13 @@
 
 [en](README.md) · [zh](README.zh-CN.md) · [ja](README.ja.md) · [ko](README.ko.md) · [es](README.es.md) · [fr](README.fr.md) · [de](README.de.md) · [pt](README.pt.md) · [ru](README.ru.md) · [ar](README.ar.md)
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 下载 `ai-privacy-scrub-windows.exe`（Windows）/ `ai-privacy-scrub-macos` / `ai-privacy-scrub-linux`，双击即用，无需 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，macOS 双击 `start-mac.command`，Linux 运行 `./start-linux.sh`。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+
+
 想让 AI 帮你看合同、病历、聊天记录，又怕把手机号、身份证、银行卡、API 密钥一起贴出去？**ai-privacy-scrub** 在本地一条命令先脱敏：零依赖、不联网，原文永不离开你的电脑。
 
 核心卖点是**可还原占位符**：发给 AI 的是 `[手机号1]`，AI 回复后用 `restore` 在本地把真值换回来。AI 知道"打给这个人"，但永远看不到号码。

@@ -2,6 +2,13 @@
 
 [en](README.md) · [zh](README.zh-CN.md) · [ja](README.ja.md) · [ko](README.ko.md) · [es](README.es.md) · [fr](README.fr.md) · [de](README.de.md) · [pt](README.pt.md) · [ru](README.ru.md) · [ar](README.ar.md)
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 下载 `ai-privacy-scrub-windows.exe`（Windows）/ `ai-privacy-scrub-macos` / `ai-privacy-scrub-linux`，双击即用，无需 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，macOS 双击 `start-mac.command`，Linux 运行 `./start-linux.sh`。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+
+
 You want an AI to review a contract, a medical record, or a chat log — but pasting it means handing over phone numbers, ID numbers, bank cards and API keys. **ai-privacy-scrub** removes them locally first, in one command, with zero dependencies and no network. Nothing ever leaves your machine.
 
 The killer feature is **restorable placeholders**: send `[PHONE_1]` / `[手机号1]` to the AI, then swap the real values back into its reply locally with `restore`. The AI still understands "call this person", but never sees the number.
