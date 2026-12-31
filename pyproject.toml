@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-privacy-scrub"
+version = "0.1.0"
+description = "Scrub personal data (phone, ID, bank card, API keys...) before pasting text into an AI, with restorable placeholders. 10 languages, zero dependencies, fully offline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["privacy", "redaction", "pii", "masking", "ai", "i18n"]
+
+[project.scripts]
+ai-privacy-scrub = "ai_privacy_scrub.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
