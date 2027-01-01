@@ -12,7 +12,7 @@ from .core import (
 )
 from .i18n import LANGS, detect_lang, normalize_lang, t
 
-__version__ = "0.2.3"
+__version__ = "0.2.4"
 __all__ = [
     "CATEGORIES", "MODES", "Finding", "ScrubResult", "detect", "fake_value",
     "format_report", "mask_value", "restore", "scrub",
