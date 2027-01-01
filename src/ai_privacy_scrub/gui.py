@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .cli import main as _cli_main
 
-TITLE = 'ai-privacy-scrub · 隐私脱敏'
+TITLE = "隐私脱敏"
 SUBTITLE = '发给 AI 前先把手机号、身份证、银行卡、密钥等脱敏；结果可一键复制。全部本地处理。'
 FIELDS = [{'key': 'text', 'label': '要脱敏的文字', 'kind': 'text', 'height': 7}, {'key': 'mode', 'label': '脱敏方式', 'kind': 'combo', 'choices': ['placeholder', 'mask', 'fake'], 'default': 'placeholder', 'hint': 'placeholder 可还原 / mask 打码 / fake 假数据'}, {'key': 'map_out', 'label': '还原对照表保存到（可空）', 'kind': 'path_file', 'hint': '含真实值，妥善保管'}]
 ACTIONS = [('scrub', '🔒 脱敏', False), ('check', '只检查有没有隐私', False), ('demo', '看示例', False)]  # (id, 按钮文字, 是否需确认)

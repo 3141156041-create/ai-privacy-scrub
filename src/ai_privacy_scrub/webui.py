@@ -27,7 +27,7 @@ from .cli import DEMO
 from .core import CATEGORIES, MODES, RISK, detect, restore, scrub
 from .i18n import detect_lang, t
 
-TITLE = "Privacy Scrub"
+TITLE = "隐私脱敏"
 PROFILE_DIR = "ai-privacy-scrub"
 MAX_TEXT = 200000
 # Flat version of assets/icon.svg (same glyph, solid colour for the window).

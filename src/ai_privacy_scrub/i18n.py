@@ -31,6 +31,27 @@ def normalize_lang(lang: str | None) -> str:
     return base if base in LANGS else "en"
 
 
+#: App display name per language, in LANGS order (brand name shown in
+#: the window title / sidebar; switches with the UI language).
+APP_NAMES = (
+    '隐私脱敏',
+    'Privacy Scrub',
+    'プライバシー匿名化',
+    '개인정보 비식별화',
+    'Ocultador de privacidad',
+    'Masquage de confidentialité',
+    'Datenschutz-Schwärzer',
+    'Ocultador de privacidade',
+    'Скрыватель личных данных',
+    'إخفاء الخصوصية',
+)
+
+
+def app_name(lang: str | None = None) -> str:
+    """Display name of the app in *lang* (unknown -> fallback language)."""
+    return APP_NAMES[LANGS.index(normalize_lang(lang))]
+
+
 def detect_lang(text: str | None = None) -> str:
     """Guess UI language from text script, else from $LANG, else Chinese."""
     if text:
